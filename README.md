@@ -1,10 +1,16 @@
-# DeFi Exploit Reproductions
+# 🧪 DeFi Exploit Reproductions
 
 > ⚠️ **Educational Purpose Only** — Security research and auditing education.
 
-A collection of DeFi exploit reproductions using Foundry for forensic analysis and security research.
+Reproducible DeFi exploit PoCs with technical reports and attacker journey writeups.
 
-## Exploits
+For each incident, this repo aims to provide:
+- **PoC (Foundry fork test):** a reproducible exploit flow with pinned block height and constants.
+- **Execution trace logs:** raw trace artifacts captured from the real attack transaction.
+- **Exploit Report:** a technical writeup focused on root cause, call flow, and verifiable on-chain evidence.
+- **Thinking / Attacker Journey:** a reconstruction of the attacker’s reasoning while designing the exploit (hypotheses, setup, trigger, harvest).
+
+## 🧨 Exploits
 
 | Name | Date | Network | Damage | Type |
 |------|------|---------|--------|------|
@@ -14,7 +20,17 @@ A collection of DeFi exploit reproductions using Foundry for forensic analysis a
 | SOF | 2026-02-14 | BSC | ~$225,936 | Flawed Transfer Logic / Reserve Manipulation |
 | LAXO | 2026-02-22 | BNB Chain (BSC) | ~$137,320 | Flawed Transfer Logic / Burn from Pair |
 
-## Quick Start
+## 🗂️ Repository Layout
+
+```text
+exploits/<NAME>/
+  <NAME>_Exploit.t.sol
+  <NAME>_Report.md
+  <NAME>_Thinking.md
+  bsc_0x..._execution_trace_logs.json
+```
+
+## ⚡ Quick Start
 
 ```bash
 # Install Foundry
@@ -30,15 +46,20 @@ forge install
 cp .env.example .env
 # Edit .env with your RPC endpoints
 
-# Run specific exploit
-# Add the desired .sol exploit file to test/ directory.
-forge test --match-contract ExploitTest -vv
+# Run a specific exploit reproduction
+# Foundry discovers tests under ./test by default.
+cp exploits/SOF/SOF_Exploit.t.sol test/
+forge test --match-path test/SOF_Exploit.t.sol -vvvvv
+
+# Example: PGNLZ
+cp exploits/PGNLZ/PGNLZ_Exploit.t.sol test/
+forge test --match-path test/PGNLZ_Exploit.t.sol -vvvvv
 ```
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 This code is for **educational and research purposes only**. Do not use for malicious purposes.
 
-## License
+## 📄 License
 
 MIT

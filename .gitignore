@@ -1,4 +1,6 @@
 .env
+cache/
+out/
 report_example.md
 thinking_example.md
 #exploits/
@@ -7,7 +9,5 @@ thinking_example.md
 exploits/Makina/ru
 exploits/LAXO/ru
 exploits/SOF/ru
-
-exploits/XPL
-exploits/PGNLZ
-
+exploits/XPL/ru
+exploits/PGNLZ/ru

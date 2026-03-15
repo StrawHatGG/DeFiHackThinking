@@ -19,6 +19,7 @@ For each incident, this repo aims to provide:
 | XPL | 2026-01-28 | BNB Smart Chain (BSC) | ~$718,844 | Flawed Transfer / Privileged Routing -> Reserve Manipulation / State Distortion |
 | SOF | 2026-02-14 | BSC | ~$225,936 | Flawed Transfer Logic / Reserve Manipulation |
 | LAXO | 2026-02-22 | BNB Chain (BSC) | ~$137,320 | Flawed Transfer Logic / Burn from Pair |
+| sDOLA | 2026-03-02 | Ethereum | ~$239K | ERC-4626 Donation / Oracle-State Distortion / Liquidation Cascade |
 
 ## 🗂️ Repository Layout
 
